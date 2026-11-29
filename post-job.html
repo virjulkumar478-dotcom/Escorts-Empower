@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post a Job - GreenMarket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html">GREEN<span>MARKET</span></a>
+  <a class="post-btn" href="index.html">HOME</a>
+</header>
+
+<main class="form-container">
+  <h1>Post Your Job</h1>
+  <p>Share your job opening with applicants.</p>
+
+  <form onsubmit="postJob(event)">
+    <div class="form-group">
+      <label>Job Category *</label>
+      <select name="category" required>
+        <option value="">Choose Category</option>
+        <option>Manufacturing</option>
+        <option>Construction</option>
+        <option>Office & Admin</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Employment Type *</label>
+      <select name="type" required>
+        <option value="">Choose Type</option>
+        <option>Full Time</option>
+        <option>Part Time</option>
+        <option>Contract</option>
+        <option>Work From Home</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Job Title *</label>
+      <input name="title" required>
+    </div>
+
+    <div class="form-group">
+      <label>Job Description *</label>
+      <textarea name="description" minlength="20" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Contact Number *</label>
+      <input name="phone" type="tel" pattern="[0-9]{10}"
+             maxlength="10" required>
+    </div>
+
+    <div class="form-group">
+      <label>City *</label>
+      <input name="location" required>
+    </div>
+
+    <button class="green-btn full-btn">SUBMIT JOB</button>
+  </form>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

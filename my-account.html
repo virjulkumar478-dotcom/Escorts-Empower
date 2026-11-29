@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account - GreenMarket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html">GREEN<span>MARKET</span></a>
+  <a class="post-btn" href="post-ad.html">POST YOUR AD</a>
+</header>
+
+<main class="form-container">
+  <h1>User Profile</h1>
+  <div id="profileInfo" class="notice"></div>
+
+  <div class="dashboard-card">
+    <h2>My Ads</h2>
+    <div id="myAds"></div>
+  </div>
+
+  <a href="post-ad.html" class="green-btn full-btn">POST YOUR AD</a>
+  <button onclick="logout()" class="green-btn full-btn">LOGOUT</button>
+</main>
+
+<script src="script.js"></script>
+<script>
+  const currentUser = JSON.parse(
+    localStorage.getItem("greenMarketUser") || "null"
+  );
+
+  document.getElementById("profileInfo").textContent =
+    currentUser
+      ? "Name: " + currentUser.name + " | Email: " + currentUser.email
+      : "You are not logged in. Please log in first.";
+
+  showMyAds();
+</script>
+</body>
+</html>

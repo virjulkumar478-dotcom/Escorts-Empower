@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Your Ad - Indian Escourt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html">Escourt<span>Services</span></a>
+  <a class="post-btn" href="index.html">HOME</a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="menu" class="menu">
+  <a href="index.html">Home</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Sign Up</a>
+</nav>
+
+<main class="form-container">
+  <h1>Post Your Ad</h1>
+  <p>Post ad It's simple and fast. Fill in your listing details.</p>
+
+  <form onsubmit="postAd(event)">
+    <h2>About You</h2>
+
+    <div class="form-group">
+      <label>Select Category *</label>
+      <select name="category" required>
+        <option value="">Select Category</option>
+        <option>Male Escourt</option>
+        <option>Female Escourt</option>
+        <option>Video call</option>
+        <option>Whatsapp</option>
+        <option>Services</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>City / Town *</label>
+      <input name="location" placeholder="Enter your city" required>
+    </div>
+
+    <div class="form-group">
+      <label>Address (Optional)</label>
+      <input name="address" placeholder="Enter address">
+    </div>
+
+    <hr>
+
+    <h2>Your Ad</h2>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Escourt - Post Ad</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101812;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: #1b2920;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+h2 { color: #39d875; }
+
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #526658;
+  font-size: 15px;
+}
+
+input { background: #101812; color: white; }
+
+button {
+  background: #20b85a;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.photo {
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 25px;
+  padding: 3px;
+  margin: 0;
+  background: #e53935;
+}
+
+#status {
+  color: #39d875;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Indian Escourt</h2>
+  <h3>Post Your Advertisement</h3>
+
+  <hr>
+
+  <h3>Upload Photos</h3>
+  <p>Select maximum 5 photos at a time. You can add more batches.</p>
+
+  <input
+    type="file"
+    id="photos"
+    accept="image/*"
+    multiple
+    disabled
+  >
+
+  <button id="upload" Emabl>
+
+    Upload Selected Photos
+  </button>
+
+  <p id="count">Uploaded: 0 photos</p>
+
+  <div id="preview"></div>
+
+  <p id="status"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let adId = null;
+let uploadedCount = 0;
+let selectedFiles = [];
+
+const photoInput = document.getElementById("photos");
+const uploadBtn = document.getElementById("uploadBtn");
+const preview = document.getElementById("preview");
+const statusText = document.getElementById("status");
+const countText = document.getElementById("count");
+
+function status(message) {
+  statusText.textContent = message;
+}
+
+async function getUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    status("Please login first to post an advertisement.");
+    return null;
+  }
+
+  return data.user;
+}
+
+// Create advertisement
+document.getElementById("createAd").onclick = async () => {
+  const user = await getUser();
+  if (!user) return;
+
+  const title = document.getElementById("title").value.trim();
+
+  if (!title) {
+    status("Please enter advertisement title.");
+    return;
+  }
+
+  const button = document.getElementById("createAd");
+  button.disabled = true;
+
+  const { data, error } = await supabaseClient
+    .from("ads")
+    .insert({
+      title: title,
+      user_id: user.id
+    })
+    .select()
+    .single();
+
+  button.disabled = false;
+
+  if (error) {
+    status("Error: " + error.message);
+    return;
+  }
+
+  adId = data.id;
+
+  photoInput.disabled = false;
+  uploadBtn.disabled = false;
+  document.getElementById("createAd").disabled = true;
+
+  status("Advertisement created. Now upload photos.");
+};
+
+// Select maximum 5 at a time
+photoInput.onchange = () => {
+  selectedFiles = Array.from(photoInput.files || []);
+
+  if (selectedFiles.length > 5) {
+    selectedFiles = [];
+    photoInput.value = "";
+    status("Select maximum 5 photos at a time.");
+    return;
+  }
+
+  for (const file of selectedFiles) {
+    if (!file.type.startsWith("image/")) {
+      status("Only image files are allowed.");
+      selectedFiles = [];
+      photoInput.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      status("Each photo must be 5 MB or smaller.");
+      selectedFiles = [];
+      photoInput.value = "";
+      return;
+    }
+  }
+
+  status(selectedFiles.length + " photos selected.");
+};
+
+// Upload selected photos
+uploadBtn.onclick = async () => {
+  if (!adId || selectedFiles.length === 0) {
+    status("Create an advertisement and select photos first.");
+    return;
+  }
+
+  const user = await getUser();
+  if (!user) return;
+
+  uploadBtn.disabled = true;
+  photoInput.disabled = true;
+
+  let success = 0;
+
+  for (const file of selectedFiles) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath =
+      user.id + "/" + adId + "/" +
+      crypto.randomUUID() + "-" + safeName;
+
+    const { error } = await supabaseClient.storage
+      .from("listing-photos")
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) {
+      status("Upload error: " + error.message);
+      continue;
+    }
+
+    const { data: publicData } = supabaseClient.storage
+      .from("listing-photos")
+      .getPublicUrl(filePath);
+
+    const photo = document.createElement("div");
+    photo.className = "photo";
+
+    const img = document.createElement("img");
+    img.src = publicData.publicUrl;
+    img.alt = "Advertisement photo";
+
+    photo.appendChild(img);
+    preview.appendChild(photo);
+
+    success++;
+    uploadedCount++;
+    countText.textContent = "Uploaded: " + uploadedCount + " photos";
+  }
+
+  selectedFiles = [];
+  photoInput.value = "";
+
+  photoInput.disabled = false;
+  uploadBtn.disabled = false;
+
+  status(success + " photos uploaded successfully.");
+};
+</script>
+
+</body>
+</html>
+
+
+    <div class="form-group">
+      <label>Ad Title *</label>
+      <input name="title" minlength="5" maxlength="100"
+             placeholder="Enter ad title" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea name="description" minlength="20"
+                placeholder="Describe your ad" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Mobile Number *</label>
+      <input name="phone" type="tel" pattern="[0-9]{10}"
+             maxlength="10" placeholder="10 digit mobile number"
+             required>
+    </div>
+
+    <hr>
+
+    <h2>Choose Your Plan</h2>
+    <p>Choose a plan and duration for your ad placement.</p>
+
+    <div class="plan-grid">
+      <div class="plan">
+        <h3>SUPER</h3>
+        <p>Normal listing position</p>
+        <label>
+          <input type="radio" name="plan" value="SUPER|6|350" required>
+          6 Months - ₹350
+        </label>
+        <label>
+          <input type="radio" name="plan" value="SUPER|12|700">
+          1 Year - ₹700
+        </label>
+      </div>
+
+      <div class="plan">
+        <h3>MODERN</h3>
+        <p>Above Super listings</p>
+        <label>
+          <input type="radio" name="plan" value="MODERN|6|699">
+          6 Months - ₹699
+        </label>
+        <label>
+          <input type="radio" name="plan" value="MODERN|12|1499">
+          1 Year - ₹1499
+        </label>
+      </div>
+
+      <div class="plan">
+        <h3>VIP</h3>
+        <p>Top listing position</p>
+        <label>
+          <input type="radio" name="plan" value="VIP|6|2499">
+          6 Months - ₹2499
+        </label>
+        <label>
+          <input type="radio" name="plan" value="VIP|12|4999">
+          1 Year - ₹4999
+        </label>
+      </div>
+    </div>
+
+    <div class="notice">
+      Demo only: selecting a plan does not charge money.
+      Real payment verification will be connected later.
+    </div>
+
+    <button class="green-btn full-btn" type="submit">
+      SUBMIT AD
+    </button>
+  </form>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

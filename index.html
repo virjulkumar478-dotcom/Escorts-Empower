@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escourt - Classifieds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html">Escorts<span>Server</span></a>
+  <a class="post-btn" href="post-ad.html">POST YOUR AD</a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="menu" class="menu">
+  <a href="index.html">Home</a>
+  <a href="post-ad.html">Post Your Ad</a>
+  <a href="post-job.html">Post Your Job</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Sign Up</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<main class="container">
+  <section class="search-section">
+    <input id="searchInput" type="search"
+      placeholder="Search by City, Category or Title...">
+    <button onclick="searchAds()">⌕</button>
+  </section>
+
+  <h2 class="section-title">Browse Categories</h2>
+  <section class="categories">
+    <a href="#" onclick="filterCategory('Jobs')">MaleEscourt</a>
+    <a href="#" onclick="filterCategory('Property')">FemalEscourt</a>
+    <a href="#" onclick="filterCategory('Electronics')">Jaipur</a>
+    <a href="#" onclick="filterCategory('Vehicles')">Aehamadbad</a>
+    <a href="#" onclick="filterCategory('Services')">Services</a>
+    <a href="#" onclick="filterCategory('All')">All Ads</a>
+  </section>
+
+  <div class="heading-row">
+    <h2 class="section-title">Latest Ads</h2>
+    <a href="post-ad.html" class="green-link">Post an Ad +</a>
+  </div>
+
+  <section id="adsList" class="ads"></section>
+  <p id="emptyMessage" class="empty-message" hidden>No ads found.</p>
+
+  <section class="account-shortcut">
+    <h2>Want to advertise?</h2>
+    <p>Post your listing and reach people in your city.</p>
+    <a href="post-ad.html" class="post-btn">POST YOUR AD</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <h2 class="logo">Indian<span>Escourt</span></h2>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="post-ad.html">Post an Ad</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+  </div>
+  <p>© 2026 Escourt Services. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
